@@ -1,0 +1,36 @@
+{
+  "name": "playwright-engine-poc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "engine": "npm run engine:playwright",
+    "engine:dry-run": "npm run engine:playwright:dry-run",
+    "engine:build": "npm --prefix ../FrameworkEngine run build",
+    "engine:playwright": "npm run engine:build && node scripts/run-framework-engine.mjs --config framework-engine.yaml",
+    "engine:playwright:dry-run": "npm run engine:build && node scripts/run-framework-engine.mjs --config framework-engine.yaml --dry-run",
+    "engine:selenium": "npm run engine:build && node scripts/run-framework-engine.mjs --config framework-engine.selenium.yaml",
+    "engine:selenium:dry-run": "npm run engine:build && node scripts/run-framework-engine.mjs --config framework-engine.selenium.yaml --dry-run",
+    "selenium": "node --experimental-strip-types scripts/run-selenium-contract.ts",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report:allure": "allure generate test-results/allure-results -o test-results/allure-report --clean",
+    "report:allure:open": "allure open test-results/allure-report"
+  },
+  "dependencies": {
+    "@playwright/test": "^1.55.0",
+    "allure": "^3.15.0",
+    "allure-playwright": "^3.10.2",
+    "framework-engine": "file:../FrameworkEngine",
+    "selenium-webdriver": "^4.47.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/selenium-webdriver": "^4.35.6",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

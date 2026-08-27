@@ -1,0 +1,24 @@
+project: playwright-engine-poc
+framework: web
+driver: selenium
+environment: local
+browser:
+  name: chrome
+tags:
+  - "@smoke"
+workers: 1
+runtime:
+  language: typescript
+  version: 22
+executor:
+  type: local
+command:
+  - node
+  - --experimental-strip-types
+  - scripts/run-selenium-contract.ts
+env:
+  ARTIFACT_DIR: ./test-results/selenium
+artifacts:
+  directory: ./test-results/selenium
+reporting:
+  - json

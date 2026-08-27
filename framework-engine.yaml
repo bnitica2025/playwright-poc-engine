@@ -1,0 +1,31 @@
+project: playwright-engine-poc
+framework: web
+driver: playwright
+environment: local
+browser:
+  name: chromium
+tags:
+  - "@smoke"
+workers: 2
+runtime:
+  language: typescript
+  version: 22
+executor:
+  type: docker
+container:
+  image: mcr.microsoft.com/playwright:v1.62.1-noble
+  workdir: /tmp/tests
+  volumes:
+    - .:/source:ro
+    - ../FrameworkEngine:/tmp/FrameworkEngine:ro
+command:
+  - sh
+  - -lc
+  - cp -a /source/. /tmp/tests && npx playwright test; status=$?; node ./node_modules/allure/cli.js generate --cwd /artifacts -o /artifacts/allure-report || true; exit $status
+env:
+  ARTIFACT_DIR: /artifacts
+artifacts:
+  directory: ./test-results
+reporting:
+  - json
+  - allure
